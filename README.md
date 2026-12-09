@@ -8,7 +8,62 @@ To write a python program for creating Chat using TCP Sockets Links.
  server
 4. Send and receive the message using the send function in socket.
 ## PROGRAM
+Developed By: NITHILA R J
+Register Number : 212225040285
+Client.py
+```
+import socket
+
+s = socket.socket()
+s.connect(('localhost', 8000))
+
+while True:
+    msg = input("Client: ")
+    s.send(msg.encode())
+
+    if msg.lower() == "exit":
+        break
+
+    reply = s.recv(1024).decode()
+    print("Server:", reply)
+
+    if reply.lower() == "exit":
+        break
+
+s.close()
+```
+Server.py
+```
+import socket
+
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(1)
+
+print("Server waiting for connection...")
+
+c, addr = s.accept()
+print("Client connected")
+
+while True:
+    msg = c.recv(1024).decode()
+    print("Client:", msg)
+
+    if msg.lower() == "exit":
+        break
+
+    reply = input("Server: ")
+    c.send(reply.encode())
+
+    if reply.lower() == "exit":
+        break
+
+c.close()
+s.close()
+```
 ## OUPUT
+<img width="1567" height="1010" alt="image" src="https://github.com/user-attachments/assets/49587b26-6656-48bc-8c71-e8df00efb20b" />
+
 ## RESULT
 Thus, the python program for creating Chat using TCP Sockets Links was successfully 
 created and executed.
